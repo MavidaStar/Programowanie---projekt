@@ -1,12 +1,9 @@
-﻿List<string> allowedSigns = ["rock", "paper", "scissors", "fire", "water", "air", "lightning", "tree"];
+﻿List<string> allowedSigns = ["rock", "paper", "scissors"];
 
-Dictionary<string, List<string>> winningMap = [];
-winningMap["rock"] = ["scissors", "fire", "tree"];
-winningMap["paper"] = ["rock", "lightning", "water", "air"];
-winningMap["scissors"] = ["paper", "air", "tree"];
-winningMap["fire"] = ["paper", "tree", "scissors"];
-winningMap["water"] = ["scissors", "fire", "rock", "lighting"];
-winningMap["air"] = ["fire", "rock", "lighting", "water"];
+Dictionary<string, List<string>> winningMap = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+winningMap["rock"] = ["scissors"];
+winningMap["paper"] = ["rock"];
+winningMap["scissors"] = ["paper"];
 
 string GetCorrectSign(string playerName)
 {
