@@ -1,9 +1,21 @@
-﻿List<string> allowedSigns = ["rock", "paper", "scissors"];
+﻿List<string> allowedSigns = ["rock", "paper", "scissors", "gun", "lightning", "devil", "dragon", "water", "air", "sponge", "wolf", "tree", "human", "snake", "fire"];
 
 Dictionary<string, List<string>> winningMap = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-winningMap["rock"] = ["scissors"];
-winningMap["paper"] = ["rock"];
-winningMap["scissors"] = ["paper"];
+winningMap["rock"] = ["fire", "scissors", "snake", "human", "tree", "wolf", "sponge"];
+winningMap["paper"] = ["rock", "gun", "lightning", "devil", "dragon", "water", "air"];
+winningMap["scissors"] = ["air", "paper", "sponge", "wolf", "tree", "human", "snake"];
+winningMap["gun"] = ["wolf", "tree", "human", "snake", "scissors", "fire", "rock"];
+winningMap["lightning"] = ["tree", "human", "snake", "scissors", "fire", "rock", "gun"];
+winningMap["devil"] = ["human", "snake", "scissors", "fire", "rock", "gun", "lightning"];
+winningMap["dragon"] = ["human", "snake", "scissors", "fire", "rock", "gun", "lightning", "devil"];
+winningMap["water"] = ["scissors", "fire", "rock", "gun", "lightning", "devil", "dragon"];
+winningMap["air"] = ["fire", "rock", "gun", "lightning", "devil", "dragon", "water"];
+winningMap["sponge"] = ["gun", "lightning", "devil", "dragon", "water", "air", "paper"];
+winningMap["wolf"] = ["lightning", "devil", "dragon", "water", "air", "paper", "sponge"];
+winningMap["tree"] = ["devil", "dragon", "water", "air", "paper", "sponge", "wolf"];
+winningMap["human"] = ["dragon", "water", "air", "paper", "sponge", "wolf", "tree"];
+winningMap["snake"] = ["water", "air", "paper", "sponge", "wolf", "tree", "human"];
+winningMap["fire"] = ["paper", "sponge", "wolf", "tree", "human", "snake", "scissors"];
 
 string GetCorrectSign(string playerName)
 {
@@ -42,7 +54,7 @@ while (!parsingResult || maxWins <= 0)
 
 while (firstPlayerPoints < maxWins && secondPlayerPoints < maxWins)
 {
-    Console.WriteLine("Let's play Rock-Paper-Scissors!");
+    Console.WriteLine("Let's play Rock-Paper-Scissors EXTRA 15!");
 
     string firstSign = GetCorrectSign(firstPlayerName); 
     string secondSign = GetCorrectSign(secondPlayerName); 
